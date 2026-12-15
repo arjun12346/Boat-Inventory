@@ -1,0 +1,26 @@
+# Render Blueprint: New > Blueprint > pick this repo. Deploys admin app + JSON API and the MCP server.
+services:
+  - type: web
+    name: boat-inventory-app
+    runtime: node
+    plan: free
+    buildCommand: cd backend && npm ci
+    startCommand: cd backend && node src/server.js
+    healthCheckPath: /health
+    envVars:
+      - { key: NODE_VERSION, value: "22" }
+      - { key: NODE_ENV, value: production }
+      - { key: JWT_SECRET, generateValue: true }
+      - { key: SEED_DEMO, value: "true" }
+      - { key: ANTHROPIC_API_KEY, sync: false }
+      - { key: MCP_PUBLIC_URL, sync: false }
+  - type: web
+    name: boat-inventory-mcp
+    runtime: node
+    plan: free
+    buildCommand: cd mcp-server && npm ci
+    startCommand: cd mcp-server && node src/index.js
+    healthCheckPath: /health
+    envVars:
+      - { key: NODE_VERSION, value: "22" }
+      - { key: BACKEND_URL, sync: false }   # e.g. https://boat-inventory-app.onrender.com

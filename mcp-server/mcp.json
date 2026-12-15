@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "boat-inventory-remote": {
+      "url": "https://YOUR-MCP-SERVICE.onrender.com/mcp",
+      "headers": { "Authorization": "Bearer agt_demo_boat_inventory_manager_key" }
+    },
+    "boat-inventory-local-stdio": {
+      "command": "node",
+      "args": ["mcp-server/src/index.js", "--stdio"],
+      "env": { "BACKEND_URL": "http://localhost:8080", "AGENT_API_KEY": "agt_demo_boat_inventory_manager_key" }
+    }
+  }
+}
